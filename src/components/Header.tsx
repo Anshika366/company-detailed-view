@@ -16,13 +16,15 @@ interface SearchItem {
   nseCode: string;
 }
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
+
 export const Header: React.FC<HeaderProps> = ({ onSearch, searchTerm, setSearchTerm }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [suggestions, setSuggestions] = useState<SearchItem[]>([]);
 
   useEffect(() => {
     if (!searchTerm.trim()) {
-      fetch("/api/search")
+      fetch(`${API_BASE}/api/search`)
         .then((res) => res.json())
         .then((data) => setSuggestions(data))
         .catch(() => {});
@@ -30,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearch, searchTerm, setSearchT
     }
 
     const timer = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(searchTerm)}`)
+      fetch(`${API_BASE}/api/search?q=${encodeURIComponent(searchTerm)}`)
         .then((res) => res.json())
         .then((data) => setSuggestions(data))
         .catch(() => {});

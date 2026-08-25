@@ -16,6 +16,8 @@ import { CompanyDocuments } from "@/components/CompanyDocuments";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { ErrorView } from "@/components/ErrorView";
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
+
 export default function Home() {
   const [company, setCompany] = useState<CompanyData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -28,7 +30,7 @@ export default function Home() {
 
     const fetchCompanyData = async () => {
       try {
-        const response = await fetch(`/api/company?q=${encodeURIComponent(activeSymbol)}`);
+        const response = await fetch(`${API_BASE}/api/company?q=${encodeURIComponent(activeSymbol)}`);
         if (!response.ok) {
           const errorBody = await response.json().catch(() => ({}));
           throw new Error(errorBody.error || "Failed to fetch company data from API server.");
